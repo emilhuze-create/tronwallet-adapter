@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, useCallback } from 'react';
 import { TronLinkAdapter } from '@tronweb3/tronwallet-adapters';
 import type { Adapter } from '@tronweb3/tronwallet-abstract-adapter';
 import { AdapterState } from '@tronweb3/tronwallet-abstract-adapter';
-import { Box, Button, Typography, Tooltip, Select, MenuItem, Alert, FormControl, TextField } from '@mui/material';
+import { Box, Button, Typography, Select, MenuItem, Alert, TextField } from '@mui/material';
 import { tronWeb } from './tronweb.js';
 const receiver = '';
 
@@ -137,7 +137,10 @@ export function TronLinkAdapterDemo() {
       </Typography>
       <Typography variant="h6" gutterBottom>
         Current connection status:&nbsp;&nbsp;
-        <span style={{ color: adapter?.connected ? '#08f108' : 'orange' }}>{connectState}</span>
+        <span style=
+        
+        
+        {{ color: adapter?.connected ? '#08f108' : 'orange' }}>{connectState}</span>
       </Typography>
       <Typography variant="h6" gutterBottom>
         <TextField label="Message to sign" size="small" value={signMessage} onChange={(e) => setSignMessage(e.target.value)} />
@@ -186,7 +189,6 @@ export function Detail(props: { children: ReactNode }) {
 }
 
 export function MultiSignDemo(props: { address: string; adapter: Adapter }) {
-  const [address1, setAddress1] = useState('');
   const [open, setOpen] = useState(false);
 
   async function onApprove() {
@@ -205,17 +207,19 @@ export function MultiSignDemo(props: { address: string; adapter: Adapter }) {
     const activePermission = {
       type: 2,
       permission_name: 'ActivePermission',
-      threshold: 2,
-      keys: [],
+      threshold: 1,
+      keys: [
+        {
+          address: ownerAddress,
+          weight: 1,
+        },
+      ],
       operations: '7fff1fc0037e0000000000000000000000000000000000000000000000000000',
     } as any;
 
-    activePermission.keys.push({ address: ownerAddress, weight: 1 });
-    activePermission.keys.push({ address: tronWeb.address.toHex(address1), weight: 1 });
-
     const updateTransaction = await tronWeb.transactionBuilder.updateAccountPermissions(ownerAddress, ownerPermission, undefined, [activePermission]);
     const signed = await props.adapter.signTransaction(updateTransaction);
-    const res = await tronWeb.trx.sendRawTransaction(signed);
+    await tronWeb.trx.sendRawTransaction(signed);
     alert('update successfully.');
   }
 
@@ -233,12 +237,19 @@ export function MultiSignDemo(props: { address: string; adapter: Adapter }) {
   const multiSignWithAddress2 = useCallback(
     async function () {
       console.log('first multi signed tx:', transferTransaction);
-      const signedTransaction = await props.adapter.multiSign(transferTransaction as any, { permissionId: 2 });
+CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
+LEGAL SERVICES.DISTRIBUTION OF THIS DOCUMENT DOES NOT CREATE AN
+      ATTORNEY - CLIENT RELATIONSHIP.CREATIVE COMMONS PROVIDES THIS
+INFORMATION ON AN "AS-IS" BASIS.CREATIVE COMMONS MAKES NO WARRANTIES
+REGARDING THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS
+PROVIDED HEREUNDER, AND DISCLAIMS LIABILITY FOR DAMAGES RESULTING FROM
+THE USE OF THIS DOCUMENT OR THE INFORMATION OR WORKS PROVIDED
+      HEREUNDER.      const signedTransaction = await props.adapter.multiSign(transferTransaction as any, { permissionId: 2 });
       console.log('second multi signed tx:', signedTransaction);
       setTransferTransaction(signedTransaction);
       const signWeight = await tronWeb.trx.getSignWeight(signedTransaction, 2);
       console.log('signWeight: ', signWeight);
-      if (signWeight.current_weight >= 2) {
+      if (signWeight.current_weight >= 1) {
         setCanSend(true);
       }
     },

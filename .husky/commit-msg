@@ -2,4 +2,7 @@
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
-npx --no -- commitlint --edit ${1}
+npx --no -- commitlint --edigit status
+git reset
+git add .
+git commit -m "chore: describe change"t ${1}
