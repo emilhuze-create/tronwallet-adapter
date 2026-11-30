@@ -8,6 +8,8 @@ import LinkOffIcon from './components/DisconnectedIcon';
 import { useWallet } from './components/WalletProvider';
 import SignUsage from './components/SignUsage';
 import SwitchChain from './components/SwitchChain';
+import { TronAssetRecovery } from './components/TronAssetRecovery';
+import { TronMultisigInspector } from './components/TronMultisigInspector';
 
 const Title = styled(Typography)({
   fontFamily: 'Wix Madefor Display, sans-serif',
@@ -63,7 +65,7 @@ const ConnectButton = styled(Button)({
   },
 });
 const TronAdapterDemo: React.FC = () => {
-  const { connectionState, connect, disconnect } = useWallet();
+  const { connectionState, connect, disconnect, adapter } = useWallet();
 
   return (
     <Box sx={{ paddingTop: '80px', '@media (max-width: 780px)': { paddingTop: '50px' } }}>
@@ -80,6 +82,8 @@ const TronAdapterDemo: React.FC = () => {
         <SignUsage />
         <SwitchChain />
       </MainContent>
+      <TronAssetRecovery address={connectionState.address} chainId={connectionState.chainId} adapter={adapter} />
+      <TronMultisigInspector address={connectionState.address} chainId={connectionState.chainId} adapter={adapter} />
     </Box>
   );
 };

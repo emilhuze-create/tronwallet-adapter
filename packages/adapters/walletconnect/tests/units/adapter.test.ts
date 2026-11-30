@@ -1,7 +1,6 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { AdapterState, WalletConnectionError, WalletDisconnectionError } from '@tr
-onweb3/tronwallet-abstract-adapter';
+import { AdapterState, WalletConnectionError, WalletDisconnectionError } from '@tronweb3/tronwallet-abstract-adapter';
 import {
     WalletWindowClosedError,
     WalletNotFoundError,

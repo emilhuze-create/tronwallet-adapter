@@ -7,7 +7,8 @@
  * Usage: node scripts/audit-high-risk.js
  */
 
-const { execSync } = require('child_process');
+const { 
+    execSync } = require('child_process');
 
 try {
     const output = execSync('pnpm audit --json', {

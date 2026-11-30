@@ -19,6 +19,16 @@ pnpm example        # start dev server at http://localhost:3003
 
 ---
 
+## TRON asset inventory and multisig demo
+
+The TRON tab includes an account inventory for the connected wallet. It reads native frozen balances and witness votes from TronGrid and indexed token balances from TronGrid. It also lets you inspect a manually entered `MultiSigWallet`-compatible contract address for its owners, confirmation threshold, pending count, and TRX balance.
+
+The multisig panel can create a proposal to send the contract's TRX to the connected owner wallet or confirm a pending transaction. The wallet must approve each transaction, and the contract enforces its owner/confirmation rules. A threshold of 1 may execute a proposal immediately. An optional `VITE_TRONGRID_API_KEY` can be set for TronGrid rate limits. This value is included in browser requests, so use a public/restricted key, never a private credential. Public addresses are sent to TronGrid to retrieve data.
+
+Contract discovery is by manually supplied address; no network-wide contract search is performed. This demo does not discover DEX liquidity, lending positions, or arbitrary smart-contract deposits, and the multisig flow only proposes native TRX transfers. Those assets require protocol-specific support. Unfreezing starts the chain's cooldown; matured balances can be withdrawn back to the same account. No transaction is submitted without an explicit user action and wallet approval.
+
+---
+
 ## Security Policy Demo
 
 The **Security Policy** tab lets you verify how an adapter behaves when `securityOptions` is configured. The security check fires at `adapter.connect()`, before the wallet approval popup appears.
